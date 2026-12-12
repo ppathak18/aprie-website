@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Geist:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:light-dark(#fff,#1a0f14);--ink:light-dark(#c2255c,#f7a6c2);--deep:light-dark(#9e1748,#ffc4d8);
---soft:light-dark(#fdf1f5,#2a1820);--line:light-dark(#f5cfdc,#43293a);--muted:light-dark(#b44a74,#d98aa8);
+--bg:light-dark(#fff,#1a0f14);--ink:#111;--deep:#000;--pink:#c2255c;
+--soft:light-dark(#fdf1f5,#2a1820);--line:light-dark(#f5cfdc,#43293a);--muted:#666;
 --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--script:"Pinyon Script","Snell Roundhand",cursive;--sans:Geist,"Helvetica Neue",Arial,sans-serif}
 :root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .nav .tools{justify-content:flex-end}
 .nav nav a,.nav .tools button{min-height:44px;display:inline-flex;align-items:center}
 .nav nav a:hover,.nav .tools button:hover{opacity:.65}
-.logo{font:400 46px/1 var(--script);text-align:center;padding-top:6px}
+.logo{color:var(--pink);font:400 46px/1 var(--script);text-align:center;padding-top:6px}
 #burger{display:none}
 @media(max-width:900px){.nav nav{display:none}#burger{display:inline-flex}.nav{grid-template-columns:auto 1fr auto}.logo{font-size:40px}.nav .tools .hs{display:none}}
 
@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 24px}
 .fcols h4{margin:0 0 10px}
 .fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .fcols a:hover,.fcols button:hover{text-decoration:underline}
-.big{font:400 clamp(110px,22vw,320px)/.9 var(--script);text-align:center;margin:30px 0 10px}
+.big{color:var(--pink);font:400 clamp(110px,22vw,320px)/.9 var(--script);text-align:center;margin:30px 0 10px}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 @media(max-width:700px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
