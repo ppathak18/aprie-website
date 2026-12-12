@@ -46,6 +46,10 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .nav nav a:hover,.nav .tools button:hover{opacity:.65}
 .logo{color:var(--pink);font:400 46px/1 var(--script);text-align:center;padding-top:6px}
 #burger{display:none}
+.ico{width:44px;justify-content:center;position:relative}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+.badge{position:absolute;top:6px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px;line-height:17px;text-align:center}
+.badge:empty{display:none}
 @media(max-width:900px){.nav nav{display:none}#burger{display:inline-flex}.nav{grid-template-columns:auto 1fr auto}.logo{font-size:40px}.nav .tools .hs{display:none}}
 
 /* hero video */
@@ -204,10 +208,9 @@ details p{margin:8px 0 0;font-size:14px}
   <button class="cap" id="burger" aria-label="Open menu">Menu</button>
   <a class="logo" href="#top" aria-label="Aprie home">Aprie</a>
   <div class="tools cap">
-   <button id="searchBtn">Search</button>
+   <button id="searchBtn" class="ico" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
    <button class="hs">Account</button>
-   <button id="wishBtn">Saved <span id="wcount"></span></button>
-   <button id="bagBtn">Bag (<span id="bcount">0</span>)</button>
+   <button id="bagBtn" class="ico" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bcount" class="badge"></span></button>
   </div>
  </div>
 </header>
@@ -296,7 +299,7 @@ details p{margin:8px 0 0;font-size:14px}
  <div class="fcols">
   <div><h4 class="cap">Shop</h4><ul><li><a href="#new">New in</a></li><li><a href="#all" data-c="Dresses">Dresses</a></li><li><a href="#all" data-c="Skirts">Skirts</a></li><li><a href="#all" data-c="Vacation">Vacation</a></li><li><a href="#all" data-c="Party">Party</a></li></ul></div>
   <div><h4 class="cap">Help</h4><ul><li><a href="#serv">Shipping</a></li><li><a href="#serv">Returns &amp; exchanges</a></li><li><button class="sgOpen" style="padding:0">Size guide</button></li><li><a href="#serv">Track order</a></li></ul></div>
-  <div><h4 class="cap">About</h4><ul><li><a href="#top">Our story</a></li><li><a href="#top">Journal</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul></div>
+  <div><h4 class="cap">About</h4><ul><li><button class="wishOpen" style="padding:0">Saved items</button></li><li><a href="#top">Our story</a></li><li><a href="#top">Journal</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul></div>
   <div><h4 class="cap">Contact</h4><ul><li>Mon to Sat, 10am to 7pm IST</li><li><a href="#top">Contact us</a></li></ul></div>
  </div>
  <div class="big" aria-hidden="true">Aprie</div>
@@ -318,7 +321,7 @@ details p{margin:8px 0 0;font-size:14px}
 </aside>
 <aside class="drawer left" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
  <div class="dh"><span class="logo" style="font-size:38px">Aprie</span><button class="x" data-close aria-label="Close menu">×</button></div>
- <div class="db mnav cap"><a href="#new">New in</a><a href="#all" data-c="Dresses">Dresses</a><a href="#all" data-c="Skirts">Skirts</a><a href="#all" data-c="Vacation">Vacation</a><a href="#all" data-c="Party">Party</a><a href="#top">Account</a></div>
+ <div class="db mnav cap"><a href="#new">New in</a><a href="#all" data-c="Dresses">Dresses</a><a href="#all" data-c="Skirts">Skirts</a><a href="#all" data-c="Vacation">Vacation</a><a href="#all" data-c="Party">Party</a><a href="#top" class="wishOpen">Saved <span id="wcount"></span></a><a href="#top">Account</a></div>
 </aside>
 <aside class="drawer right" id="wish" role="dialog" aria-modal="true" aria-label="Saved items" aria-hidden="true">
  <div class="dh"><h3 class="title" style="font-size:20px">Saved</h3><button class="x" data-close aria-label="Close saved items">×</button></div>
@@ -428,7 +431,7 @@ function toggleWish(id){
  renderWish();toast(on?'Saved':'Removed from saved');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){e.preventDefault();toggleWish(b.dataset.w)}});
-$('#wishBtn').onclick=()=>openLayer($('#wish'));
+document.addEventListener('click',e=>{if(e.target.closest('.wishOpen')){e.preventDefault();openLayer($('#wish'))}});
 
 /* quick view */
 let qp=null,qs=null,qq=1;
@@ -460,7 +463,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.sgOpen'))openLayer($
 function addToBag(id,s,q){const l=bag.find(x=>x.id==id&&x.s==s);l?l.q=Math.min(9,l.q+q):bag.push({id,s,q});store('aprie-bag4',bag);renderBag()}
 function renderBag(){
  const n=bag.reduce((a,l)=>a+l.q,0),sub=bag.reduce((a,l)=>a+l.q*byId(l.id).p,0),left=FREE-sub;
- $('#bcount').textContent=n;$('#bagN').textContent=n?`(${n})`:'';
+ $('#bcount').textContent=n||'';$('#bagBtn').setAttribute('aria-label',n?`Bag, ${n} ${n==1?'item':'items'}`:'Bag');$('#bagN').textContent=n?`(${n})`:'';
  $('#ship').innerHTML=sub==0?'Free shipping on orders over ₹2,999':left>0?`You're <b>${inr(left)}</b> away from free shipping<div class="meter"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>`:`<b>You've unlocked free shipping</b><div class="meter"><i style="width:100%"></i></div>`;
  $('#items').innerHTML=bag.length?bag.map((l,k)=>{const p=byId(l.id);return `<div class="li"><img src="${src(p.img[0])}" alt=""><div><h5>${p.n}</h5><div class="m">${p.col} · Size ${l.s}</div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Decrease quantity">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="Increase quantity">+</button></div></div><div class="r"><span>${inr(p.p*l.q)}</span><button data-rm="${k}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Your bag is empty.</p><a class="btn solid" href="#new">Shop new in</a></div>`;
  $('#sub').textContent=inr(sub);$('#bagFoot').style.display=bag.length?'':'none';
