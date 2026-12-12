@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprie</title>
+<meta name="claude:search" content="Online store homepage for Aprie, a women's fashion and lifestyle label. Shoppers watch a full-width flower-field video, browse editorial campaign photos and rows of dresses, skirts and vacation wear, open a quick view to pick a size, add to bag, save favourites and search. Pink type on white with a calligraphy logo, in the style of an editorial designer fashion e-commerce site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Geist:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1a0f14);--ink:light-dark(#c2255c,#f7a6c2);--deep:light-dark(#9e1748,#ffc4d8);
+--soft:light-dark(#fdf1f5,#2a1820);--line:light-dark(#f5cfdc,#43293a);--muted:light-dark(#b44a74,#d98aa8);
+--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--script:"Pinyon Script","Snell Roundhand",cursive;--sans:Geist,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+::selection{background:var(--ink);color:#fff}
+.pad{padding-inline:clamp(14px,2.4vw,32px)}
+.cap{font:500 13px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.title{font:500 clamp(20px,2vw,26px)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.ul{border-bottom:1px solid currentColor;padding-bottom:1px}
+.ul:hover{opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid var(--ink);font:500 13px var(--sans);text-transform:uppercase;letter-spacing:.04em;transition:.2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--deep);border-color:var(--deep)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+
+/* bar + header */
+.bar{text-align:center;font-size:12px;padding:8px 14px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;gap:14px}
+.nav nav,.nav .tools{display:flex;gap:clamp(12px,1.8vw,24px);align-items:center}
+.nav .tools{justify-content:flex-end}
+.nav nav a,.nav .tools button{min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover,.nav .tools button:hover{opacity:.65}
+.logo{font:400 46px/1 var(--script);text-align:center;padding-top:6px}
+#burger{display:none}
+@media(max-width:900px){.nav nav{display:none}#burger{display:inline-flex}.nav{grid-template-columns:auto 1fr auto}.logo{font-size:40px}.nav .tools .hs{display:none}}
+
+/* hero video */
+.hero{position:relative;height:calc(100svh - 106px);min-height:460px;overflow:hidden;background:var(--soft)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{position:absolute;left:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);background:var(--bg);padding:20px 22px 18px;max-width:min(420px,calc(100% - 28px))}
+.card p{margin:8px 0 14px;font-size:15px}
+.card .links{display:flex;gap:18px;flex-wrap:wrap}
+.vbtn{position:absolute;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);background:var(--bg);min-height:40px;padding:0 14px}
+
+/* product rows */
+.row{padding-block:clamp(48px,6vw,84px)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prod .pic{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .9s}
+.prod .pic img.b{opacity:0}
+.prod:hover .pic img.b{opacity:1}
+.prod:hover .pic img.a:only-of-type,.prod:hover .pic img.a.solo{transform:scale(1.03)}
+.prod .open{position:absolute;inset:0;z-index:1}
+.tag{position:absolute;z-index:2;top:10px;left:10px;background:var(--bg);padding:2px 8px;font:500 11px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.heart{position:absolute;z-index:2;top:4px;right:4px;width:42px;height:42px;display:grid;place-items:center}
+.heart svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.heart[aria-pressed=true] svg{fill:#fff}
+.qv-btn{position:absolute;z-index:2;left:0;right:0;bottom:0;min-height:44px;background:var(--bg);opacity:0;transition:opacity .25s}
+.prod:hover .qv-btn,.qv-btn:focus-visible{opacity:1}
+@media(hover:none){.qv-btn{opacity:1;left:auto;width:44px;font-size:20px}.qv-btn .t{display:none}}
+@media(hover:hover){.qv-btn .p{display:none}}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.meta h3{margin:0;font:500 13px/1.35 var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.meta h3 button{text-align:left;padding:0}
+.meta span{white-space:nowrap;font-size:13px}
+.meta2{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* campaigns */
+.full{position:relative;height:min(92vh,900px);overflow:hidden;background:var(--soft)}
+.full img{width:100%;height:100%;object-fit:cover}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo .cell{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.duo .cell img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.duo .cell:hover img{transform:scale(1.03)}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.full{height:80vh}}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.story .txt{padding:clamp(32px,6vw,90px);text-align:center}
+.story .txt .script{font:400 clamp(40px,4.6vw,64px)/1 var(--script)}
+.story h2{font:italic 400 clamp(30px,3.6vw,50px)/1.1 var(--serif);margin:12px 0 18px}
+.story p{max-width:30em;margin:0 auto 24px;font-size:16px}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+
+/* shop all */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-block:1px solid var(--line);margin-bottom:22px;position:sticky;top:70px;background:var(--bg);z-index:5}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 14px;border:1px solid var(--line);font:500 12px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sort{display:flex;gap:10px;align-items:center;font-size:13px}
+.sort select{min-height:40px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:14px;color:var(--ink)}
+@media(max-width:700px){.toolbar{position:static}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chips button{flex:none}}
+
+/* services, news, footer */
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:40px;border-top:1px solid var(--line)}
+.serv b{display:block;font:500 13px var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.serv span{font-size:14px;color:var(--muted)}
+@media(max-width:800px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:12px;color:var(--muted)}
+.news{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,80px);text-align:center}
+.news .script{font:400 clamp(44px,5vw,70px)/1 var(--script)}
+.news p{margin:8px auto 22px;max-width:30em}
+.news form{display:flex;max-width:480px;margin:auto;border-bottom:1px solid var(--ink)}
+.news input{flex:1;min-height:50px;border:0;background:none;font-size:16px;color:var(--ink);outline:none}
+.news input::placeholder{color:var(--muted)}
+.news form button{font:500 13px var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:0 4px;min-height:50px}
+#joined{min-height:22px;margin-top:12px;font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:44px 24px}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fcols h4{margin:0 0 10px}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.fcols a:hover,.fcols button:hover{text-decoration:underline}
+.big{font:400 clamp(110px,22vw,320px)/.9 var(--script);text-align:center;margin:30px 0 10px}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:700px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* overlays */
+.shade{position:fixed;inset:0;z-index:60;background:rgba(80,10,35,.28);opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;z-index:61;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.drawer.right{right:0;transform:translateX(100%)}.drawer.left{left:0;transform:translateX(-100%)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;font-size:24px;line-height:1}
+.db{flex:1;overflow:auto;padding:6px 20px}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.ship{padding:12px 20px;background:var(--soft);font-size:13px}
+.meter{height:3px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:78px;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
+.li h5{margin:0;font:500 13px var(--sans);text-transform:uppercase}
+.li .m{font-size:13px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px}
+.qty button{width:36px;height:36px;font-size:17px}.qty span{min-width:26px;text-align:center;font-size:14px}
+.li .r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;font-size:14px}
+.li .r button{font-size:12px;text-decoration:underline;min-height:34px;color:var(--muted)}
+.empty{text-align:center;padding:60px 0}.empty p{font:italic 22px var(--serif);margin:0 0 16px}
+.r2{display:flex;justify-content:space-between}
+.mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.modal{position:fixed;z-index:62;left:50%;top:50%;width:min(980px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--bg);transform:translate(-50%,-47%);opacity:0;pointer-events:none;transition:.3s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.qv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qv .pics{display:grid;gap:2px;background:var(--soft)}
+.qv .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.qv .info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:13px;align-self:start;position:sticky;top:0}
+.qv h2{font:500 clamp(22px,2.4vw,30px)/1.1 var(--serif);text-transform:uppercase;margin:0}
+.lab{display:flex;justify-content:space-between;font-size:13px}
+.lab button{text-decoration:underline}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{min-width:52px;min-height:46px;border:1px solid var(--line);font-size:13px}
+.sizes button:hover{border-color:var(--ink)}
+.sizes button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sizes button[disabled]{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+#sizeMsg{font-size:13px;min-height:18px;margin:-6px 0 0;font-weight:500}
+.buy{display:flex;gap:8px}.buy .btn.solid{flex:1}
+.h2b{width:50px;min-height:50px;border:1px solid var(--line);display:grid;place-items:center}
+.h2b svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.6}.h2b[aria-pressed=true] svg{fill:var(--ink)}
+details{border-top:1px solid var(--line);padding:11px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font:500 13px var(--sans);text-transform:uppercase;letter-spacing:.02em}
+summary::after{content:"+"}details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:14px}
+.sg{width:100%;border-collapse:collapse;font-size:14px}.sg th,.sg td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+@media(max-width:760px){.qv{grid-template-columns:minmax(0,1fr)}.qv .pics{grid-auto-flow:column;grid-auto-columns:85%;overflow-x:auto;scroll-snap-type:x mandatory}.qv .pics img{scroll-snap-align:start}.qv .info{position:static}}
+.search{position:fixed;z-index:62;left:0;right:0;top:0;background:var(--bg);padding:16px 0 26px;transform:translateY(-100%);transition:transform .35s;max-height:90vh;overflow:auto;border-bottom:1px solid var(--line)}
+.search.on{transform:none}
+.sbox{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--ink)}
+.sbox input{flex:1;min-height:56px;border:0;background:none;font:italic 400 clamp(20px,2.4vw,28px) var(--serif);outline:none;color:var(--ink)}
+.sbox input::placeholder{color:var(--muted)}
+.sres{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+.sres button{text-align:left;padding:0;font-size:12px;text-transform:uppercase}
+.sres img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:6px;background:var(--soft)}
+@media(max-width:700px){.sres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#toast{position:fixed;z-index:70;left:50%;bottom:18px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:11px 18px;font-size:13px;transition:transform .3s;max-width:calc(100% - 28px)}
+#toast.on{transform:translate(-50%,0)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="sr" href="#all">Skip to all products</a>
+<div class="bar">Free shipping over ₹2,999 · Easy 7-day returns · Cash on delivery</div>
+
+<header>
+ <div class="pad nav">
+  <nav class="cap" aria-label="Shop"><a href="#new">New in</a><a href="#all" data-c="Dresses">Dresses</a><a href="#all" data-c="Skirts">Skirts</a><a href="#all" data-c="Vacation">Vacation</a><a href="#all" data-c="Party">Party</a></nav>
+  <button class="cap" id="burger" aria-label="Open menu">Menu</button>
+  <a class="logo" href="#top" aria-label="Aprie home">Aprie</a>
+  <div class="tools cap">
+   <button id="searchBtn">Search</button>
+   <button class="hs">Account</button>
+   <button id="wishBtn">Saved <span id="wcount"></span></button>
+   <button id="bagBtn">Bag (<span id="bcount">0</span>)</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="The first collection">
+ <img class="poster" src="media/hero-poster.jpg" alt="">
+ <video id="vid" src="media/hero.mp4" poster="media/hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="A floral dress moving through a field of flowers"></video>
+ <div class="card">
+  <h1 class="title">Lip gloss. Flowers. No rush.</h1>
+  <p>The first Aprie collection: dresses, skirts and vacation pieces made for real, lived-in days.</p>
+  <div class="links cap"><a class="ul" href="#new">Shop new in</a><a class="ul" href="#all" data-c="Dresses">Shop dresses</a></div>
+ </div>
+ <button class="vbtn cap" id="vbtn" aria-pressed="false">Pause</button>
+</section>
+
+<section id="new" class="pad row" aria-labelledby="newH">
+ <div class="rhead"><h2 class="title" id="newH">Shop new arrivals</h2><a class="cap ul" href="#all" data-c="All">View all</a></div>
+ <div class="grid" id="gNew"></div>
+</section>
+
+<section class="full rv" aria-label="Playful femininity">
+ <img src="media/field.jpg" alt="Woman in a pink tulle dress holding dried flowers in a field of pink blooms" loading="lazy">
+ <div class="card"><h2 class="title">Playful femininity</h2><p>Soft, expressive, confident, never trying too hard. Tulle, ruffles and a field full of flowers.</p><div class="links cap"><a class="ul" href="#all" data-c="Dresses">Shop dresses</a></div></div>
+</section>
+
+<section class="duo" aria-label="Lip gloss and flowers">
+ <a class="cell rv" href="#all" data-c="All"><img src="media/gloss.jpg" alt="Close-up of pink lip gloss being applied" loading="lazy"><div class="card"><h2 class="title">Lip gloss.</h2><p>The finishing touch to every Aprie look.</p><span class="cap ul">Shop the edit</span></div></a>
+ <a class="cell rv" href="#all" data-c="All"><img src="media/ranunculus.jpg" alt="A bucket of pale pink ranunculus flowers" loading="lazy"><div class="card"><h2 class="title">Flowers.</h2><p>No rush. Pick a piece you'll live in.</p><span class="cap ul">Shop all</span></div></a>
+</section>
+
+<section class="pad row" aria-labelledby="vacH">
+ <div class="rhead"><h2 class="title" id="vacH">Sun, salt, no plans</h2><a class="cap ul" href="#all" data-c="Vacation">Shop vacation</a></div>
+ <div class="grid" id="gVac"></div>
+</section>
+
+<section class="duo" aria-label="Vacation">
+ <a class="cell rv" href="#all" data-c="Vacation"><img src="media/goa.jpg" alt="Woman in a blush dress standing in the waves on a beach in Goa" loading="lazy"><div class="card"><h2 class="title">Goa, golden hour</h2><p>Dresses that look as good wet at the hem as they do at dinner.</p><span class="cap ul">Shop vacation</span></div></a>
+ <a class="cell rv" href="#all" data-c="Vacation"><img src="media/beach.jpg" alt="Woman in a white maxi dress and sun hat walking along the shore" loading="lazy"><div class="card"><h2 class="title">Packed light</h2><p>Photographed often.</p><span class="cap ul">Shop vacation</span></div></a>
+</section>
+
+<section class="full rv" aria-label="Party">
+ <img src="media/party.jpg" alt="Woman in a pink and silver sequin dress against a sparkling sequin wall" loading="lazy" style="object-position:50% 30%">
+ <div class="card"><h2 class="title">Glitter after golden hour</h2><p>Sequins, minis and everything you'll dance in.</p><div class="links cap"><a class="ul" href="#all" data-c="Party">Shop party</a></div></div>
+</section>
+
+<section class="story" aria-label="Our ethos">
+ <div style="aspect-ratio:4/5;overflow:hidden;background:var(--soft)"><img src="media/garden.jpg" alt="Woman in a pink dress running through a sunlit garden" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+ <div class="txt rv">
+  <div class="script">our ethos</div>
+  <h2>Aprie is not about dressing for validation.</h2>
+  <p>It's about a world girls want to romanticise and live in: soft, playful, free, feminine, warm and beautifully lived in.</p>
+  <a class="btn line" href="#all" data-c="All">Find your piece</a>
+ </div>
+</section>
+
+<section id="all" class="pad row" aria-labelledby="allH">
+ <div class="rhead"><h2 class="title" id="allH">Shop all</h2><span class="note">Sample products and prices. Photos from Pexels, as placeholders.</span></div>
+ <div class="toolbar">
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="sort"><span id="resCount" aria-live="polite"></span><label class="sr" for="sortSel">Sort by</label>
+   <select id="sortSel"><option value="feat">Featured</option><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+ </div>
+ <div class="grid" id="gAll"></div>
+</section>
+
+<div class="pad">
+ <div class="serv" id="serv">
+  <div><b>Free shipping</b><span>On orders over ₹2,999 across India</span></div>
+  <div><b>Easy returns</b><span>7-day returns and size exchanges</span></div>
+  <div><b>Cash on delivery</b><span>Or pay by UPI and cards</span></div>
+  <div><b>Secure checkout</b><span>Encrypted payments</span></div>
+ </div>
+ <p class="note" style="margin:-24px 0 0">Sample store policies: set your real terms before launch.</p>
+</div>
+
+<section class="news pad">
+ <div class="script">join the Aprie world</div>
+ <p>10% off your first order, plus first access to drops, restocks and pop-ups.</p>
+ <form id="joinForm"><label class="sr" for="email">Email address</label><input id="email" type="email" required placeholder="Your email address" autocomplete="email"><button>Sign up</button></form>
+ <div id="joined" role="status"></div>
+</section>
+</main>
+
+<footer class="pad">
+ <div class="fcols">
+  <div><h4 class="cap">Shop</h4><ul><li><a href="#new">New in</a></li><li><a href="#all" data-c="Dresses">Dresses</a></li><li><a href="#all" data-c="Skirts">Skirts</a></li><li><a href="#all" data-c="Vacation">Vacation</a></li><li><a href="#all" data-c="Party">Party</a></li></ul></div>
+  <div><h4 class="cap">Help</h4><ul><li><a href="#serv">Shipping</a></li><li><a href="#serv">Returns &amp; exchanges</a></li><li><button class="sgOpen" style="padding:0">Size guide</button></li><li><a href="#serv">Track order</a></li></ul></div>
+  <div><h4 class="cap">About</h4><ul><li><a href="#top">Our story</a></li><li><a href="#top">Journal</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul></div>
+  <div><h4 class="cap">Contact</h4><ul><li>Mon to Sat, 10am to 7pm IST</li><li><a href="#top">Contact us</a></li></ul></div>
+ </div>
+ <div class="big" aria-hidden="true">Aprie</div>
+ <div class="legal"><span>© 2026 Aprie</span><span>UPI · Visa · Mastercard · RuPay · COD</span><span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span></div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer right" id="bag" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true">
+ <div class="dh"><h3 class="title" style="font-size:20px">Your bag <span id="bagN"></span></h3><button class="x" data-close aria-label="Close bag">×</button></div>
+ <div class="ship" id="ship"></div>
+ <div class="db" id="items"></div>
+ <div class="df" id="bagFoot">
+  <div class="r2 cap"><span>Subtotal</span><span id="sub">₹0</span></div>
+  <div class="note">Taxes included. Shipping calculated at checkout.</div>
+  <button class="btn solid" id="checkout">Checkout</button>
+  <button class="btn line" data-close>Continue shopping</button>
+  <div id="checkNote" class="note" style="text-align:center" role="status"></div>
+ </div>
+</aside>
+<aside class="drawer left" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="dh"><span class="logo" style="font-size:38px">Aprie</span><button class="x" data-close aria-label="Close menu">×</button></div>
+ <div class="db mnav cap"><a href="#new">New in</a><a href="#all" data-c="Dresses">Dresses</a><a href="#all" data-c="Skirts">Skirts</a><a href="#all" data-c="Vacation">Vacation</a><a href="#all" data-c="Party">Party</a><a href="#top">Account</a></div>
+</aside>
+<aside class="drawer right" id="wish" role="dialog" aria-modal="true" aria-label="Saved items" aria-hidden="true">
+ <div class="dh"><h3 class="title" style="font-size:20px">Saved</h3><button class="x" data-close aria-label="Close saved items">×</button></div>
+ <div class="db" id="witems"></div>
+</aside>
+<div class="modal" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvName" aria-hidden="true"></div>
+<div class="modal" id="sg" role="dialog" aria-modal="true" aria-label="Size guide" aria-hidden="true" style="width:min(560px,calc(100% - 20px))">
+ <div class="dh"><h3 class="title" style="font-size:20px">Size guide</h3><button class="x" data-close aria-label="Close size guide">×</button></div>
+ <div style="padding:16px 20px 24px"><p class="note" style="margin:0 0 6px">Body measurements in inches. Sample chart.</p>
+ <table class="sg"><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead><tbody><tr><td>XS</td><td>31–32</td><td>24–25</td><td>34–35</td></tr><tr><td>S</td><td>33–34</td><td>26–27</td><td>36–37</td></tr><tr><td>M</td><td>35–36</td><td>28–29</td><td>38–39</td></tr><tr><td>L</td><td>37–39</td><td>30–32</td><td>40–42</td></tr><tr><td>XL</td><td>40–42</td><td>33–35</td><td>43–45</td></tr></tbody></table></div>
+</div>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+ <div class="pad"><div class="sbox"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search dresses, skirts, sequins…" autocomplete="off"><button class="x" data-close aria-label="Close search">×</button></div>
+ <p class="note cap" id="qinfo" style="margin:12px 0 0"></p><div class="sres" id="sres"></div></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=v=>"₹"+v.toLocaleString("en-IN");
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero video */
+const vid=$('#vid'),vb=$('#vbtn');
+const setV=play=>{if(play){vid.play().catch(()=>{});vb.textContent='Pause';vb.setAttribute('aria-pressed','false')}else{vid.pause();vb.textContent='Play';vb.setAttribute('aria-pressed','true')}};
+vid.addEventListener('playing',()=>$('.poster').style.opacity=0);
+setV(!calm);vb.onclick=()=>setV(vid.paused);
+
+/* catalogue: sample data, placeholder photos */
+const SIZES=["XS","S","M","L","XL"];
+const P=[
+ {id:"rose-maxi",n:"Rose Garden Maxi",c:"Dresses",p:3990,t:"New",col:"Dusty rose",img:["p-rose"],out:["XL"],d:"A floor-sweeping halter maxi with a ruched bodice and soft fluid skirt.",f:"Crepe. Dry clean or gentle hand wash."},
+ {id:"petal-ruffle",n:"Petal Ruffle Dress",c:"Dresses",p:3490,t:"New",col:"Blush",img:["p-petal"],out:[],d:"Cold-shoulder ruffles and a wrap skirt that moves when you do.",f:"Chiffon. Hand wash cold."},
+ {id:"sunday-bandeau",n:"Sunday Bandeau Mini",c:"Dresses",p:2790,col:"Coral",img:["p-coral","p-coral2"],out:["XS"],d:"A strapless knot-front mini for brunch, beaches and everything between.",f:"Cotton blend. Machine wash cold."},
+ {id:"fuchsia-skirt",n:"Fuchsia Ruffle Skirt",c:"Skirts",p:2290,t:"Bestseller",col:"Fuchsia",img:["p-skirt","p-skirt2"],out:[],d:"A tiered ruffle mini skirt in our brightest pink. Belt not included.",f:"Cotton voile. Machine wash cold."},
+ {id:"floral-maxi",n:"Golden Hour Floral Maxi",c:"Vacation",p:4290,col:"Ivory floral",img:["p-floral"],out:["L"],low:true,d:"A breezy floral maxi with a cinched waist, made for sunsets and slow dinners.",f:"Viscose. Hand wash cold."},
+ {id:"goa-sundress",n:"Goa Sundress",c:"Vacation",p:2890,t:"New",col:"Shell pink",img:["goa"],out:[],d:"A pleated knee-length sundress that handles sand, sea and sightseeing.",f:"Cotton. Machine wash cold."},
+ {id:"shore-maxi",n:"Shore Cut-out Maxi",c:"Vacation",p:3790,col:"White",img:["beach"],out:["XS","XL"],low:true,d:"A white halter maxi with a waist cut-out and side slit.",f:"Linen blend. Machine wash cold."},
+ {id:"tiered-sundress",n:"Tiered Sundress",c:"Dresses",p:2990,col:"Candy pink",img:["p-tiered"],out:[],d:"A light tiered midi with lace-trim seams. Flowers optional.",f:"Cotton. Machine wash cold."},
+ {id:"sequin-mini",n:"Pink Sequin Mini",c:"Party",p:3690,t:"Bestseller",col:"Pink champagne",img:["p-sequin"],out:[],d:"A one-shoulder sequin mini that catches every light in the room.",f:"Sequin on mesh. Dry clean only."},
+ {id:"garden-party",n:"Garden Party Dress",c:"Party",p:4490,col:"Hot pink",img:["p-garden"],out:["XL"],d:"A puff-sleeve satin gown with a thigh-high slit.",f:"Satin. Dry clean only."}];
+P.forEach((p,i)=>p.i=i);
+const byId=id=>P.find(p=>p.id==id);
+const src=k=>`media/${k}.jpg`;
+const FREE=2999;
+let cat="All",sort="feat";
+let bag=(store('aprie-bag4')||[]).filter(l=>byId(l.id));
+let wish=(store('aprie-wish2')||[]).filter(byId);
+
+const heart=`<svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>`;
+function card(p){
+ const w=wish.includes(p.id);
+ return `<article class="prod rv"><div class="pic"><img class="a${p.img[1]?'':' solo'}" src="${src(p.img[0])}" alt="${p.n}" loading="lazy">${p.img[1]?`<img class="b" src="${src(p.img[1])}" alt="" loading="lazy">`:''}<button class="open" data-qv="${p.id}" aria-label="Quick view ${p.n}"></button>${p.low?'<span class="tag">Low stock</span>':p.t?`<span class="tag">${p.t}</span>`:''}<button class="heart" data-w="${p.id}" aria-pressed="${w}" aria-label="Save ${p.n}">${heart}</button><button class="qv-btn cap" data-qv="${p.id}" aria-label="Quick view ${p.n}"><span class="t">Quick view</span><span class="p">+</span></button></div><div class="meta"><h3><button data-qv="${p.id}">${p.n}</button></h3><span>${inr(p.p)}</span></div><div class="meta2">${p.col}</div></article>`;
+}
+$('#gNew').innerHTML=["rose-maxi","petal-ruffle","fuchsia-skirt","sequin-mini"].map(id=>card(byId(id))).join('');
+$('#gVac').innerHTML=["goa-sundress","floral-maxi","shore-maxi","sunday-bandeau"].map(id=>card(byId(id))).join('');
+function list(){let l=P.filter(p=>cat=="All"||p.c==cat);if(sort=="lo")l=[...l].sort((a,b)=>a.p-b.p);if(sort=="hi")l=[...l].sort((a,b)=>b.p-a.p);if(sort=="new")l=[...l].sort((a,b)=>(b.t=="New")-(a.t=="New"));return l}
+function renderAll(){
+ $('#chips').innerHTML=["All","Dresses","Skirts","Vacation","Party"].map(c=>`<button aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join('');
+ const l=list();$('#gAll').innerHTML=l.map(card).join('');
+ $('#resCount').textContent=`${l.length} ${l.length==1?'item':'items'}`;
+ $('#allH').textContent=cat=="All"?"Shop all":cat;
+ reveal();
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderAll()}});
+$('#sortSel').addEventListener('change',e=>{sort=e.target.value;renderAll()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-c]:not(#chips button)');if(a&&a.matches('a')){cat=a.dataset.c;renderAll();closeAll(true)}});
+
+/* reveal */
+let io=null;
+function reveal(){
+ if(!('IntersectionObserver' in window)){$$('.rv').forEach(e=>e.classList.add('in'));return}
+ io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ $$('.rv:not(.in)').forEach(e=>io.observe(e));
+}
+
+/* overlays */
+let lastFocus=null;
+function openLayer(el,sel){
+ closeAll(true);lastFocus=document.activeElement;
+ el.classList.add('on');el.setAttribute('aria-hidden','false');
+ if(el.id!='search')$('#shade').classList.add('on');
+ document.body.classList.add('lock');
+ setTimeout(()=>(el.querySelector(sel||'[data-close]')||el).focus(),60);
+}
+function closeAll(keep){
+ $$('.drawer.on,.modal.on,.search.on').forEach(el=>{el.classList.remove('on');el.setAttribute('aria-hidden','true')});
+ $('#shade').classList.remove('on');document.body.classList.remove('lock');
+ if(keep!==true&&lastFocus&&document.contains(lastFocus))lastFocus.focus();
+}
+$('#shade').onclick=()=>closeAll();
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
+$('#burger').onclick=()=>openLayer($('#mmenu'));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* saved */
+function renderWish(){
+ $('#wcount').textContent=wish.length?`(${wish.length})`:'';
+ $('#witems').innerHTML=wish.length?wish.map(id=>{const p=byId(id);return `<div class="li"><img src="${src(p.img[0])}" alt=""><div><h5>${p.n}</h5><div class="m">${inr(p.p)}</div><button class="btn line" style="min-height:40px;margin-top:10px;padding:0 14px" data-qv="${p.id}">Choose size</button></div><div class="r"><button data-w="${p.id}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Nothing saved yet.</p><a class="btn solid" href="#all" data-c="All">Start shopping</a></div>`;
+}
+function toggleWish(id){
+ const on=!wish.includes(id);wish=on?[...wish,id]:wish.filter(x=>x!=id);store('aprie-wish2',wish);
+ $$(`[data-w="${id}"][aria-pressed]`).forEach(b=>b.setAttribute('aria-pressed',on));
+ renderWish();toast(on?'Saved':'Removed from saved');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){e.preventDefault();toggleWish(b.dataset.w)}});
+$('#wishBtn').onclick=()=>openLayer($('#wish'));
+
+/* quick view */
+let qp=null,qs=null,qq=1;
+function openQV(id){
+ qp=byId(id);qs=null;qq=1;const p=qp,w=wish.includes(p.id);
+ $('#qv').innerHTML=`<div class="qv"><div class="pics">${p.img.map((k,j)=>`<img src="${src(k)}" alt="${j?'':p.n}">`).join('')}</div><div class="info">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><span class="note cap">${p.c}</span><h2 id="qvName">${p.n}</h2></div><button class="x" data-close aria-label="Close">×</button></div>
+ <div style="font-size:18px">${inr(p.p)}</div><div class="note" style="margin-top:-8px">Inclusive of all taxes</div>
+ <div class="lab cap"><span>Colour: ${p.col}</span></div>
+ <div class="lab cap"><span id="sizeLab">Size</span><button class="sgOpen">Size guide</button></div>
+ <div class="sizes" role="radiogroup" aria-labelledby="sizeLab">${SIZES.map(s=>{const o=p.out.includes(s);return `<button role="radio" aria-checked="false" data-s="${s}" ${o?`disabled aria-label="${s}, sold out"`:''}>${s}</button>`}).join('')}</div>
+ <p id="sizeMsg" role="alert"></p>
+ <div class="note">${p.low?'Only a few left in some sizes':'In stock, ships in 1–2 days'}</div>
+ <div class="buy"><div class="qty" style="margin:0"><button data-q="-1" aria-label="Decrease quantity">−</button><span id="qq">1</span><button data-q="1" aria-label="Increase quantity">+</button></div><button class="btn solid" id="addBtn">Add to bag</button><button class="h2b" data-w="${p.id}" aria-pressed="${w}" aria-label="Save ${p.n}">${heart}</button></div>
+ <div><details open><summary>Description</summary><p>${p.d}</p></details><details><summary>Fabric &amp; care</summary><p>${p.f}</p></details><details><summary>Delivery &amp; returns</summary><p>Free shipping over ₹2,999. Easy 7-day returns and size exchanges.</p></details></div>
+ </div></div>`;
+ openLayer($('#qv'),'.sizes button:not([disabled])');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(b){e.preventDefault();openQV(b.dataset.qv)}});
+$('#qv').addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');
+ if(s&&!s.disabled){qs=s.dataset.s;$$('#qv [data-s]').forEach(x=>x.setAttribute('aria-checked',x==s));$('#sizeMsg').textContent=''}
+ const q=e.target.closest('[data-q]');if(q){qq=Math.min(9,Math.max(1,qq+ +q.dataset.q));$('#qq').textContent=qq}
+ if(e.target.closest('#addBtn')){if(!qs){$('#sizeMsg').textContent='Please select a size';return}addToBag(qp.id,qs,qq);openLayer($('#bag'))}
+});
+document.addEventListener('click',e=>{if(e.target.closest('.sgOpen'))openLayer($('#sg'))});
+
+/* bag */
+function addToBag(id,s,q){const l=bag.find(x=>x.id==id&&x.s==s);l?l.q=Math.min(9,l.q+q):bag.push({id,s,q});store('aprie-bag4',bag);renderBag()}
+function renderBag(){
+ const n=bag.reduce((a,l)=>a+l.q,0),sub=bag.reduce((a,l)=>a+l.q*byId(l.id).p,0),left=FREE-sub;
+ $('#bcount').textContent=n;$('#bagN').textContent=n?`(${n})`:'';
+ $('#ship').innerHTML=sub==0?'Free shipping on orders over ₹2,999':left>0?`You're <b>${inr(left)}</b> away from free shipping<div class="meter"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>`:`<b>You've unlocked free shipping</b><div class="meter"><i style="width:100%"></i></div>`;
+ $('#items').innerHTML=bag.length?bag.map((l,k)=>{const p=byId(l.id);return `<div class="li"><img src="${src(p.img[0])}" alt=""><div><h5>${p.n}</h5><div class="m">${p.col} · Size ${l.s}</div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Decrease quantity">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="Increase quantity">+</button></div></div><div class="r"><span>${inr(p.p*l.q)}</span><button data-rm="${k}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Your bag is empty.</p><a class="btn solid" href="#new">Shop new in</a></div>`;
+ $('#sub').textContent=inr(sub);$('#bagFoot').style.display=bag.length?'':'none';
+}
+$('#items').addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]');
+ if(d){const k=+d.dataset.k,l=bag[k];l.q+= +d.dataset.d;if(l.q<1)bag.splice(k,1);else l.q=Math.min(9,l.q)}
+ if(r)bag.splice(+r.dataset.rm,1);
+ if(d||r){store('aprie-bag4',bag);renderBag()}
+});
+$('#bagBtn').onclick=()=>openLayer($('#bag'));
+$('#checkout').onclick=()=>{$('#checkNote').textContent='This is a preview: connect a store platform to take payments.'};
+
+/* search */
+function runSearch(){
+ const raw=$('#q').value.trim(),q=raw.toLowerCase();
+ const r=q?P.filter(p=>(p.n+' '+p.c+' '+p.col+' '+p.d).toLowerCase().includes(q)):P.filter(p=>p.t);
+ $('#qinfo').textContent=q?`${r.length} ${r.length==1?'result':'results'}`:'Trending now';
+ $('#sres').innerHTML=r.map(p=>`<button data-qv="${p.id}"><img src="${src(p.img[0])}" alt="" loading="lazy">${p.n}<br><span class="note">${inr(p.p)}</span></button>`).join('');
+}
+$('#searchBtn').onclick=()=>{runSearch();openLayer($('#search'),'#q')};
+$('#q').addEventListener('input',runSearch);
+
+$('#joinForm').addEventListener('submit',e=>{e.preventDefault();$('#joined').textContent='Thank you. This is a preview, so sign-ups open at launch.';$('#email').value=''});
+
+renderAll();renderWish();renderBag();reveal();
+}
+</script>
+</body>
+</html>
