@@ -38,7 +38,13 @@ button{cursor:pointer;background:none;border:0}
 
 /* bar + header */
 .bar{text-align:center;font-size:12px;padding:8px 14px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
-header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:fixed;left:0;right:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
+header.clear{background:transparent;border-color:transparent;color:#fff}
+header.clear::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))}
+header.clear .logo{color:#ffd1e1}
+header.clear .nav nav a,header.clear .tools button{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+header.clear .ico svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+header.clear .logo{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;gap:14px}
 .nav nav,.nav .tools{display:flex;gap:clamp(12px,1.8vw,24px);align-items:center}
 .nav .tools{justify-content:flex-end}
@@ -53,7 +59,7 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 @media(max-width:900px){.nav nav{display:none}#burger{display:inline-flex}.nav{grid-template-columns:auto 1fr auto}.logo{font-size:40px}.nav .tools .hs{display:none}}
 
 /* hero video */
-.hero{position:relative;height:calc(100svh - 106px);min-height:460px;overflow:hidden;background:var(--soft)}
+.hero{position:relative;height:calc(100svh - 36px);min-height:460px;overflow:hidden;background:var(--soft)}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card{position:absolute;left:clamp(16px,2.6vw,36px);bottom:clamp(18px,3vw,40px);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .card .title,.card p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -202,7 +208,7 @@ details p{margin:8px 0 0;font-size:14px}
 <a class="sr" href="#all">Skip to all products</a>
 <div class="bar">Free shipping over ₹2,999 · Easy 7-day returns · Cash on delivery</div>
 
-<header>
+<header class="clear">
  <div class="pad nav">
   <nav class="cap" aria-label="Shop"><a href="#new">New in</a><a href="#all" data-c="Dresses">Dresses</a><a href="#all" data-c="Skirts">Skirts</a><a href="#all" data-c="Vacation">Vacation</a><a href="#all" data-c="Party">Party</a></nav>
   <button class="cap" id="burger" aria-label="Open menu">Menu</button>
@@ -491,6 +497,10 @@ $('#joinForm').addEventListener('submit',e=>{e.preventDefault();$('#joined').tex
 
 renderAll();renderWish();renderBag();reveal();
 }
+
+(()=>{const h=document.querySelector('header'),hero=document.querySelector('.hero'),ann=document.querySelector('.bar');
+const place=()=>{const a=ann?ann.getBoundingClientRect().bottom:0;h.style.top=Math.max(0,a)+'px';h.classList.toggle('clear',hero.getBoundingClientRect().bottom>h.offsetHeight+Math.max(0,a)+10&&!document.body.classList.contains('lock'))};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();})();
 </script>
 </body>
 </html>
